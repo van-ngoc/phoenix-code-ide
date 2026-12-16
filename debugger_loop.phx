@@ -1,0 +1,19 @@
+
+module Debugger.Loop {
+function run_diagnostics(code_block: String) {
+// 1. Analyse statique (Syntaxe)
+let errors = Compiler.check_syntax(code_block);
+if (errors.exists()) {
+// 2. Envoi à l'agent IA avec le contexte d'erreur
+let fixed_code = AIEngine.request_correction(code_block, errors);
+return fixed_code;
+}
+return code_block;
+}
+// Gestion de l'amélioration continue :
+// Apprend des erreurs corrigées pour ne plus les répéter
+function learn_from_fix(error: Error, fix: String) {
+Database.store_pattern(error.type, fix);
+AI.update_weights(error.context);
+}
+}

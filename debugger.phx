@@ -1,0 +1,21 @@
+
+// Fichier : debugger.phx
+import AI.Engine;
+
+module Debugger {
+// Fonction de correction en boucle fermée
+function run_correction(code: String) {
+let result = Compiler.analyze(code);
+if (result.has_errors()) {
+Log.info("Erreur syntaxique détectée, envoi au moteur de correction...");
+// L'agent IA tente de fixer le code basé sur le message d'erreur du compilateur
+let fixed_code = AI.Engine.fix_syntax(code, result.errors);
+// Récursivité : on vérifie si la correction est valide
+if (Compiler.analyze(fixed_code).has_errors()) {
+return run_correction(fixed_code); // Tente une nouvelle correction
+}
+return fixed_code;
+}
+return code;
+}
+}

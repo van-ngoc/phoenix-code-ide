@@ -1,0 +1,11 @@
+
+module FileWatcher {
+function watch_projects(path: String) {
+let stream = FSEvent.observe(path);
+
+stream.on_change(|event| {
+// Mise à jour auto de la liste des conversations
+UI.Sidebar.refresh(event.type);
+});
+}
+}
