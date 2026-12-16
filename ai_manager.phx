@@ -1,0 +1,20 @@
+
+// Fichier: ai_manager.phx
+module AI {
+function submit() {
+let input = UI.RightSidebar.get_input();
+let files = UI.RightSidebar.get_uploads();
+// Envoi vers le moteur d'inférence (local)
+Inference.process(input, files);
+}
+function interrupt() {
+Ollama.kill_process();
+HF.abort_request();
+}
+}
+
+function on_inference_complete(raw_output: String) {
+let clean_code = Debugger.run_correction(raw_output);
+UI.Editor.insert_text(clean_code);
+UI.DebuggerPanel.show_status("Code vérifié et corrigé.");
+}

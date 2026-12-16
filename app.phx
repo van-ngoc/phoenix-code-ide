@@ -1,0 +1,21 @@
+
+// Fichier : app.phx
+import UI.Core;
+import AI.Engine;
+function main() {
+// Initialisation de la fenêtre principale
+let win = UI.Core.create_window("Phoenix-App-Test", 800, 600);
+// Création d'un layout simple
+let panel = UI.Core.create_panel(layout: Grid);
+// Ajout d'un bouton qui appelle l'agent IA
+let btn = UI.Core.create_button("Analyser mon code", || {
+let code = UI.Core.get_editor_content();
+let result = AI.Engine.process(code);
+UI.Core.display_response(result);
+15/12/2026 17:37Firefox
+25 of 27
+about:blank
+});
+panel.add(btn);
+win.show(panel);
+}

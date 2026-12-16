@@ -1,0 +1,16 @@
+
+module AIEngine {
+    function load_model(url: String, type: ModelType) {
+        // Support GGUF, Safetensors, Exl2
+        let downloader = Aria2c.spawn(url);
+        downloader.on_progress(|p| UI.update_progress(p));
+        return Model.load(path);
+        }   
+        
+        function process_multimodal_input(payload: MultimodalData) {
+        // Intègre texte, code, image, video, audio via le moteur
+        return Inference.run(payload);
+    }
+
+
+}
