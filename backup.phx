@@ -1,0 +1,17 @@
+
+// Fichier : backup.phx
+module Backup {
+function create_snapshot() {
+let timestamp = System.get_time();
+let path = "./backups/snapshot_" + timestamp + ".phx.snap";
+let data = {
+
+memory_state: RAM.dump(),
+active_models: AI.Engine.get_active_models(),
+ui_layout: UI.Workspace.get_layout(),
+chat_history: Store.get_all_conversations()
+};
+File.write_blob(path, data);
+UI.Status.set("Snapshot sauvegardé : " + path, Color.Green);
+}
+}

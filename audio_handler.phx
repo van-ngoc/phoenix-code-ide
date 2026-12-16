@@ -1,0 +1,10 @@
+
+module Audio {
+function capture_stream() {
+let audio_device = Hardware.mic_init();
+audio_device.stream(|buffer| {
+// Envoi direct au modèle d'agent pour transcription/traitement
+AIEngine.enqueue_audio(buffer);
+});
+}
+}
