@@ -1,0 +1,10 @@
+
+module AI.Downloader {
+function download_model(source: String, format: String) {
+// Support : gguf, safetensors, diffusers, exl2
+let cmd = "aria2c -x 16 -s 16 -j 16 " + source;
+System.execute(cmd, async: true);
+// Post-download : indexation pour le moteur d'inférence
+Index.register(format);
+}
+}

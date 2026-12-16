@@ -1,0 +1,39 @@
+
+// Fichier: main.phx
+import System.WindowManager;
+import UI.Workspace;
+import System.Window;
+import GPU.Manager;
+
+class PhoenixIDE {
+function init() {
+WindowManager.init_session(protocol: AutoDetect);
+let app = WindowManager.create_window("phoenix-code-ide-21", 1280, 720);
+app.render(Workspace.build_view());
+}
+}
+
+fn main() {
+    return 0;
+}
+
+process main() {
+    let app = Window.create("phoenix-code-ide-21", 1920, 1080);
+    GPU.set_device(GPU.GTX_970); // Force l'usage de la 970
+    GPU.alloc_memory(32GB);
+    app.render(UI.init_layout());
+    app.loop();
+}
+
+
+if (OS.env("XDG_SESSION_TYPE") == "wayland") {
+Display.set_protocol(Protocol.Wayland);
+Display.set_vsync(true); // Évite le tearing sur Wayland
+System.WaylandBridge.init_surface();
+}
+
+
+Timer.set_interval(15 * 60 * 1000, || {
+Backup.create_snapshot();
+});
+
