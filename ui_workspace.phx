@@ -1,0 +1,16 @@
+
+// Fichier: ui_workspace.phx
+view Workspace {
+component build_view() {
+return Layout.grid(3) {
+LeftSidebar.render(),
+Editor.render(), // Zone d'édition
+RightSidebar.render()
+}.add_menubar(
+Menu.top("File", ["New Window", "Save", "Settings"]),
+Menu.top("Edit", ["Copy", "Paste", "Find"]),
+Menu.top("AI Agents", ["Ollama Manager", "HuggingFace Browser"]),
+Menu.top("View", ["Toggle Terminal", "Appearance: Antigravity"])
+);
+}
+}

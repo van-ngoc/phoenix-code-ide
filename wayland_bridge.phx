@@ -1,0 +1,13 @@
+
+module System.WaylandBridge {
+function init_surface() {
+// Liaison avec libwayland-client
+let display = Wayland.connect(null);
+let registry = display.get_registry();
+// Initialisation de l'accélération hardware (GPU)
+// Utilise DMA-BUF pour le transfert 0-copy de la GTX 970 vers l'écran
+let surface = Wayland.create_surface(display);
+GPU.enable_dmabuf_sharing(surface);
+return surface;
+}
+}

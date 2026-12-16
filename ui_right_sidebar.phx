@@ -1,0 +1,17 @@
+
+// Fichier: ui_right_sidebar.phx
+view RightSidebar {
+component render() {
+return Panel("AI Agent") {
+ChatDisplay(AI.response_stream); // Texte, Code, Image, Vidéo
+PromptBox {
+Input(placeholder: "Posez votre question ou codez ici...");
+Button(icon: "Micro", action: Audio.capture);
+Button(icon: "+", action: File.upload); // Upload multimédia
+Button("Nat->PHX", Engine.Natural.translate_and_run); // Langage naturel -> Phoenix-Lang
+Button("Submit", AI.submit);
+Button("Stop", AI.interrupt);
+}
+};
+}
+}

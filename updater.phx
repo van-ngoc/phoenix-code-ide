@@ -1,0 +1,11 @@
+
+module System.Updater {
+function check_for_updates() {
+let version = Fetch.version_metadata("phoenix-lang.org/ide/version");
+if (version > CurrentVersion) {
+UI.Notification.show("Mise à jour disponible : " + version);
+UI.Button("Mettre à jour").on_click(System.execute("phxc-update --latest"));
+
+}
+}
+}

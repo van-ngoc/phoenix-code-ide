@@ -1,0 +1,19 @@
+
+// Fichier: ui_left_sidebar.phx
+view LeftSidebar {
+component render() {
+return Panel("Explorer") {
+Section("Conversations") {
+Button("New Chat", Action.create_chat);
+List(History.get_all()).on_select(Action.load_chat);
+
+}
+Section("Model Browser") {
+Input(placeholder: "Search HuggingFace / Ollama...");
+Dropdown(["gguf", "safetensors", "diffusers", "exl2"]);
+Button("Download", AI.Download);
+List(Model.get_local()).on_action(Model.delete);
+}
+};
+}
+}
