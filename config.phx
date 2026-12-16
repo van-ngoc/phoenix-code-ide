@@ -1,0 +1,11 @@
+
+// Fichier: config.phx
+settings {
+gpu_acceleration: true;
+device: "GTX_970";
+vram_segmentation: true; // 3.5GB + 0.5GB
+ram_limit: 32GB;
+// Mode production
+mode: Production;
+threading: MultiCore_Optimized;
+}

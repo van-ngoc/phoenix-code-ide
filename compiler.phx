@@ -1,0 +1,21 @@
+
+module Compiler {
+function build(source: String, options: Options) {
+// 1. Analyse des dépendances système
+if (!System.check_dependencies(["libwayland-dev", "libvulkan-dev", "aria2"])) {
+Log.error("Dépendances manquantes. Veuillez exécuter le script de setup.");
+return;
+}
+// 2. Parsing du code source
+let ast = Parser.parse(source);
+// 3. Optimisation pour matériel spécifique
+if (options.mode == "prod") {
+Optimizer.apply_flag(GPU.GTX_970_SEGMENTATION);
+Optimizer.apply_flag(Memory.OPTIMIZE_32GB);
+}
+// 4. Génération du binaire
+let binary = Generator.compile_to_binary(ast, options.target);
+File.write_executable(options.output, binary);
+Log.info("Build réussi : " + options.output);
+}
+}
