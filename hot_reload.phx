@@ -1,0 +1,12 @@
+
+module HotReload {
+function watch_and_inject() {
+let watcher = FSEvent.observe("./src/");
+watcher.on_change(|file| {
+let bytecode = Compiler.compile_partial(file);
+// Injection dynamique dans l'espace mémoire du processus actif
+Memory.patch_binary(phoenix_ide_process, bytecode);
+UI.Status.set("Hot-Reload successful", Color.Green);
+});
+}
+}

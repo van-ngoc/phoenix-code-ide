@@ -1,0 +1,11 @@
+
+module GPU.Health {
+function monitor_temperature() {
+let temp = Hardware.get_gpu_temp();
+if (temp > 85) {
+UI.Status.set("Alerte Température GPU", Color.Red);
+// Réduction automatique de la vitesse de calcul pour préserver le matériel
+Inference.throttle(50%);
+}
+}
+}

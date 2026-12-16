@@ -1,0 +1,11 @@
+
+module GPU.Manager {
+    function setup_compute() {
+        if (Device == "GTX_970") {
+            // Segmentation mémoire pour éviter l'overflow
+            // lors du chargement de gros GGUF/Exl2
+            Memory.enable_swap(32GB - GPU.VRAM);
+            Kernels.load_optimized("vulkan_compute_std");
+        }
+    }
+}
