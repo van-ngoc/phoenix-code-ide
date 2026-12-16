@@ -1,0 +1,38 @@
+
+view UI {
+// Pagination de gauche
+component Sidebar {
+list Conversations;
+button "New Conversation" => Store.create();
+button "Save/Load" => Store.persist();
+list ModelsFound {
+render: (m) => [Label(m.name), Button("Download", m.url)];
+}
+}
+// Pagination de droite
+component MainPanel {
+ChatBox chat_history;
+InputBox prompt_area {
+placeholder: "Entrez votre instruction...";
+icon_microphone: true;
+button_plus: FilePicker.open(); // texte, image, video, son
+button_submit: AIEngine.process_multimodal_input();
+button_stop: AIEngine.interrupt();
+}
+}
+}
+
+
+view UI.DebuggerPanel {
+component ErrorFeed {
+render: (logs) => {
+logs.map(|log| {
+if (log.is_fixed) {
+Text(Color.Green, "Correction appliquée : " + log.message);
+} else {
+Text(Color.Red, "Erreur : " + log.message);
+}
+});
+}
+}
+}

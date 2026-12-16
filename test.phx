@@ -1,0 +1,5 @@
+function main() {
+    let x = 42;
+    printf("Valeur = %d\n", x);
+    return 0;
+}

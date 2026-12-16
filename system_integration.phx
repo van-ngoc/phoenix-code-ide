@@ -1,0 +1,12 @@
+
+module System.Integration {
+function init_display_protocol() {
+if (Env.get("WAYLAND_DISPLAY")) {
+Display.init(Protocol.Wayland);
+GPU.use_backend(Vulkan);
+} else {
+Display.init(Protocol.X11);
+GPU.use_backend(EGL);
+}
+}
+}
