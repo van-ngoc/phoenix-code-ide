@@ -1,0 +1,10 @@
+
+module Store {
+type Conversation = { id: UUID, content: List<Message>, timestamp: Time };
+function save(conv: Conversation) {
+File.write_json("./data/conv_" + conv.id + ".phx", conv);
+}
+function restore(id: UUID) {
+return File.read_json("./data/conv_" + id + ".phx");
+}
+}

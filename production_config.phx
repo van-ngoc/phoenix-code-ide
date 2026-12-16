@@ -1,0 +1,8 @@
+
+config Production {
+target: "x86_64-linux-gnu";
+optimization: "O3"; // Max performance
+strip_symbols: true;
+static_linking: true; // Tout inclure dans phoenix-code-ide-21
+gpu_acceleration: "cuda_v12_compat"; // Compatible avec les pilotes nvidia
+}

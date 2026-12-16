@@ -1,0 +1,11 @@
+
+module Session.Manager {
+function save_state(path: String) {
+let snapshot = {
+conversations: History.export(),
+workspace: UI.Layout.get_current_config(),
+gpu_cache: GPU.get_cache_state()
+};
+File.write_blob(path, snapshot);
+}
+}

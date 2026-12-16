@@ -1,0 +1,11 @@
+
+module System.Monitor {
+function check_constraints() {
+let vram_usage = GPU.get_usage();
+if (vram_usage > 95%) {
+// Activation automatique du mode 'Offload to RAM'
+// pour les couches du modèle ne tenant pas sur la 970
+System.enable_cpu_offloading();
+}
+}
+}

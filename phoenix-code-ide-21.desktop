@@ -1,0 +1,9 @@
+
+[Desktop Entry]
+Name=Phoenix Code IDE 21
+Exec=/usr/local/bin/phoenix-code-ide-21
+Icon=/usr/share/icons/phoenix-ide.png
+Type=Application
+Categories=Development;IDE;
+Terminal=false
+StartupWMClass=PhoenixCodeIDE
